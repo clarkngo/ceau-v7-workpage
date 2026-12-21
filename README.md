@@ -1,5 +1,3 @@
-# V7 review work page (private)
+# V7 review work page
 
-Work page for the V7 review with Jim O'Farrell. Private: contains draft manuscript notes. Do not make public.
-
-Open `index.html` locally (download it) to use it; choices save in your browser.
+Work page for the V7 review with Jim O'Farrell. Live at https://clarkngo.github.io/ceau-v7-workpage/ (choices save in your browser).
