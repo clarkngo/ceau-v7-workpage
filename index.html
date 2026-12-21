@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>V7 review · work page (private)</title>
+<style>
+:root{--bg:#f5f4f0;--paper:#fff;--ink:#17212b;--muted:#5b6672;--line:#e0ddd5;--accent:#1f5fbf;--soft:#eaf1fc;
+  --ok:#1f7a4d;--ok-bg:#e6f4ec;--warn:#9a5b00;--warn-bg:#fdf3e1;--no:#b3362f;--no-bg:#fbe9e7;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style",Palatino,Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--paper:#171e27;--ink:#e6ecf2;--muted:#9eabb8;--line:#2a3542;--accent:#7ea7ff;--soft:#1a2639;
+  --ok:#62d29b;--ok-bg:#10281d;--warn:#f0b44a;--warn-bg:#2b2110;--no:#ff8b82;--no-bg:#2c1513;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:var(--accent)}button,textarea,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar h1{font:800 1rem var(--sans);margin:0;margin-right:auto}.bar h1 small{font-weight:500;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted)}
+.prog .track{width:160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog .track i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.btn{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:.4rem .75rem;cursor:pointer;font-weight:600;font-size:.85rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}.btn[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+nav.tabs{max-width:1180px;margin:0 auto;padding:0 1rem;display:flex;gap:.25rem;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:.55rem .8rem;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs .n{font-weight:600;font-size:.75rem;background:var(--soft);color:var(--accent);border-radius:99px;padding:0 .45rem;margin-left:.3rem}
+main{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 4rem}
+section.pane[hidden]{display:none}
+h2{font-family:var(--serif);font-size:1.45rem;margin:.2rem 0 .3rem}.lede{color:var(--muted);margin:0 0 1rem;max-width:60rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.8rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}
+.stat{font:800 1.6rem var(--sans)}.stat small{font-size:.8rem;font-weight:600;color:var(--muted)}
+.item{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.7rem}
+.item.s-accept,.item.s-done,.item.s-agreed{border-left-color:var(--ok)}.item.s-discuss,.item.s-later{border-left-color:var(--warn)}.item.s-reject,.item.s-drop{border-left-color:var(--no)}
+.item .head{display:flex;gap:.7rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.item h3{margin:0;font-size:1rem;flex:1 1 320px}.item h3 .num{color:var(--muted);font-weight:600;margin-right:.35rem}
+.find{margin:.5rem 0;font-size:.85rem;color:var(--muted);display:grid;gap:.3rem}.find .fh{font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}.find .doc{font-weight:700;color:var(--ink);margin-top:.15rem}.frow{display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:baseline}.why{color:var(--muted)}.cmt{border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;margin:.5rem 0;font-size:.88rem;display:grid;gap:.35rem}.cmt .fh{font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.cmt p{margin:0}.cmt blockquote{margin:0;padding:.35rem .6rem;border-left:3px solid var(--accent);background:var(--soft);border-radius:4px;font-family:var(--serif);font-size:.95rem}.cmt .btn{justify-self:start}
+.found{margin:.2rem 0 .4rem;padding-left:1.2rem;font-size:.92rem}.found li{margin:.15rem 0}
+.pwhy{font-size:.88rem;color:var(--muted);margin:.5rem 0 0}.pwhy b{color:var(--ink)}
+.chip{border:1.5px dashed var(--accent);background:var(--paper);color:var(--accent);border-radius:6px;padding:.15rem .5rem;cursor:pointer;font:600 .82rem var(--sans)}.chip:hover{background:var(--soft)}
+.where{font:700 .72rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.item p{margin:.35rem 0}.rec{background:var(--soft);border-radius:8px;padding:.45rem .65rem;margin:.45rem 0;font-size:.93rem}.rec b{color:var(--accent)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--paper);color:var(--muted);padding:.3rem .6rem;cursor:pointer;font-weight:700;font-size:.8rem}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true][data-v=accept],.seg button[aria-pressed=true][data-v=agreed],.seg button[aria-pressed=true][data-v=done]{background:var(--ok-bg);color:var(--ok)}
+.seg button[aria-pressed=true][data-v=discuss],.seg button[aria-pressed=true][data-v=later]{background:var(--warn-bg);color:var(--warn)}
+.seg button[aria-pressed=true][data-v=reject],.seg button[aria-pressed=true][data-v=drop]{background:var(--no-bg);color:var(--no)}
+textarea.note{width:100%;min-height:2.4rem;border:1.5px solid var(--line);border-radius:8px;padding:.4rem .55rem;background:var(--paper);color:var(--ink);resize:vertical;margin-top:.4rem;font-size:.9rem}
+.diff{font-family:var(--serif);font-size:1rem;margin:.35rem 0}.diff del{background:var(--no-bg);color:var(--no)}.diff ins{background:var(--ok-bg);color:var(--ok);text-decoration:none;border-bottom:2px solid var(--ok)}
+.check{display:flex;gap:.6rem;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}
+.check input{width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--ok);flex:none}
+.check.on .t{text-decoration:line-through;color:var(--muted)}
+.check .sub{display:block;font-size:.85rem;color:var(--muted)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .8rem;align-items:center;font-size:.85rem;color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto;margin-bottom:1rem}
+.files a{display:block;padding:.35rem 0}
+.tag{display:inline-block;font:700 .7rem var(--sans);border-radius:99px;padding:.05rem .5rem;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+pre.out{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem;font:.85rem/1.5 var(--mono);max-height:60vh;overflow:auto}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:8px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.phase{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}@media (max-width:760px){.phase{grid-template-columns:1fr}}
+.phase .card b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+@media print{header.top,nav.tabs,.seg,.btn{display:none!important}section.pane[hidden]{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>V7 review · work page <small>· private, for the Monday 21 Dec meeting with Jim</small></h1>
+    <div class="prog" title="Decisions, edits, homework and to-dos marked"><span id="progTxt"></span><span class="track"><i id="progBar"></i></span></div>
+    <button class="btn" type="button" id="exportBtn">Notes for Jim</button>
+    <button class="btn" type="button" id="resetBtn">Reset</button>
+  </div>
+  <nav class="tabs" role="group" aria-label="Sections" id="tabs"></nav>
+</header>
+<main id="main">
+
+<section class="pane" id="p-overview" data-label="Overview">
+  <h2>Where things stand</h2>
+  <p class="lede">Jim sent V7 of the conceptual paper, a Change Summary and a Research Companion on 17 Dec, and asked for a review with Track Changes on, plus a first sketch of a mixed-methods design for Paper 2. Work through the tabs; your choices and notes save in this browser. <b>Notes for Jim</b> turns them into a message you can paste.</p>
+  <div class="grid" id="stats"></div>
+  <h3 style="margin-top:1.4rem">What V7 changed</h3>
+  <p>It brings in Taylor Black’s six AI-effectiveness source groups and keeps the spine: sociomateriality as the lens, CEAU as the candidate assessment design, the three RQs, eight propositions, four layers and five effectiveness dimensions. The new move is separating <b>technical service quality</b> (routing, abstention, cost per query) from <b>educational effectiveness</b> (verified learning, agency, fidelity, legitimacy, access).</p>
+  <h3>Checks already run (17 Dec)</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Length vs TJB (5,000–7,000 words, including references)</td><td><span class="tag warn">Over</span> Body about 6,100 + 72 references (about 1,750) = <b>about 7,850</b>: cut 850–1,000 words.</td></tr>
+    <tr><td>Abstract</td><td><span class="tag ok">OK</span> 198 words.</td></tr>
+    <tr><td>DOIs</td><td><span class="tag ok">OK</span> All 45 resolve.</td></tr>
+    <tr><td>2025–2026 sources vs Crossref</td><td><span class="tag ok">OK</span> 10 of 10 match title, author and year.</td></tr>
+    <tr><td>Taylor’s links</td><td><span class="tag ok">OK</span> Six load. The Microsoft Research blog and the FNIGC OCAP page block automated checks: open them yourself (To-do tab).</td></tr>
+    <tr><td>Bastani et al. (2025) description</td><td><span class="tag ok">OK</span> Accurate.</td></tr>
+    <tr><td>Jim’s tracked edits</td><td><span class="tag warn">3 to answer</span> 14 edits; most are fine (Jim’s edits tab).</td></tr>
+  </table></div>
+  <h3>Files</h3>
+  <div class="card files">
+    <a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/01%20Master%20Draft/Clark_OFarrell_Conceptual_Paper_V7.docx">Conceptual Paper V7</a>
+    <a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/01%20Master%20Draft/Clark_OFarrell_Conceptual_Paper_V7_Change_Summary.docx">Change Summary</a>
+    <a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/01%20Master%20Draft/Clark_OFarrell_Conceptual_Paper_V7_Research_Companion.docx">Research Companion</a>
+    <a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/07%20Meetings/2026-12-21%20%20V7%20review%20prep%20%20v1%20%20CN.docx">My review prep (07 Meetings)</a>
+    <a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/08%20Paper%202%20Design/2026-12-17%20%20Paper%202%20mixed-methods%20sketch%20%20v1%20%20CN.docx">My mixed-methods sketch (08 Paper 2 Design)</a>
+    <span class="sub" style="color:var(--muted);font-size:.85rem">Links open the local OneDrive copies when this page is opened as a file. Jim’s originals are on SharePoint (links in his 17 Dec email); edit there with Track Changes on.</span>
+  </div>
+</section>
+
+<section class="pane" id="p-todo" data-label="To-do" hidden>
+  <h2>Before Monday</h2>
+  <p class="lede">Tick as you go. Track Changes must be on in all three documents before editing (Jim’s request).</p>
+  <div id="todoList"></div>
+</section>
+
+<section class="pane" id="p-decisions" data-label="Decisions" hidden>
+  <h2>Decisions for Monday</h2>
+  <p class="lede">Ordered by impact on the submission. Mark each: <b>Agreed</b> (you agree with the recommendation), <b>Discuss</b> (raise with Jim) or <b>Drop</b> (don’t raise). Add a note if your view differs. The section numbers (§) match V7’s headings; click a dashed phrase to copy it, then paste it into Word’s search (⌘F) to jump there.</p>
+  <div class="filters" id="decFilter"></div>
+  <div id="decList"></div>
+</section>
+
+<section class="pane" id="p-edits" data-label="Jim’s edits" hidden>
+  <h2>Jim’s tracked edits in V7 (17 Dec)</h2>
+  <p class="lede">Each edit as it appears in Word. My suggestion is pre-selected; change it if you disagree, then do the same in Word (Review → Accept/Reject) with Track Changes on.</p>
+  <div class="filters"><button class="btn" type="button" id="acceptSuggested">Use all my suggestions</button></div>
+  <div id="editList"></div>
+</section>
+
+<section class="pane" id="p-homework" data-label="My homework" hidden>
+  <h2>Case-pack homework (Research Companion §5)</h2>
+  <p class="lede">The companion asks Clark to supply the real CEAU case artifacts. All five are now in one document; check each summary below and mark it <b>Ready</b>. None of this uses student data: AI 410 hasn’t been taught yet.</p>
+  <div class="card files" style="margin-bottom:.8rem"><a href="file:///Users/clark/Library/CloudStorage/OneDrive-CityUniversityofSeattle/Sociomaterial%20CEAU%20Paper/03%20CEAU%20Case/2026-12-21%20%20CEAU%20case%20artifacts%20%20v2%20%20CN.docx">CEAU case artifacts v2 (03 CEAU Case, 21 Dec)</a><span style="color:var(--muted);font-size:.88rem">Replaces nothing: v1 (13 Nov) stays. Logged in the Project Changelog.</span></div>
+  <div class="rec"><b>Since v1 (13 Nov), four things changed that the paper must reflect.</b> HOS is now the <b>AI Challenge</b>. The AI-assisted product earns <b>12 of 100</b>, not 20. Each AIC adds a <b>Part B</b> changed-scenario challenge (40%). A no-AI <b>Post Mortem</b> follows each AIC. Also, since 18 Dec the course AI Use Guide names the <b>4Ds</b>, which strengthens Decision 10.</div>
+  <div id="hwList"></div>
+</section>
+
+<section class="pane" id="p-methods" data-label="Mixed methods" hidden>
+  <h2>Paper 2: mixed-methods sketch</h2>
+  <p class="lede">Summary of the 17 Dec sketch (full version in 08 Paper 2 Design). Use the open questions at the bottom to record what you and Jim decide.</p>
+  <div class="rec"><b>Why mixed methods at all.</b> Jim asked to explain “what works, for whom, and under what conditions”. Test scores can show <i>whether</i> an adapted lesson beats a generic one and for which learners; they can’t show <i>how</i> learners exercised judgment with the AI. Observation, interviews and learners’ own work show the how, but not whether it generalizes. Each covers the other’s blind spot, and V7 §7 already promises both.</div>
+  <div class="phase">
+    <div class="card"><b>Phase 1 · Develop and pilot</b><h3>Exploratory sequential (qual → quant)</h3>Think-alouds and cognitive interviews shape the rubric, planted errors and survey wording; rater training; AI service suitability check. Plan B workshop, 2–3 cohorts.<p class="pwhy"><b>Why:</b> P6 and every later comparison depend on a rubric that raters agree on and that means the same across languages. Learners’ own words reveal misreadings before anything is scored, and V7 Stage 1 requires this check first.</p></div>
+    <div class="card"><b>Phase 2 · Compare A / B / C</b><h3>Convergent, embedded in the trial</h3>Generic vs language-adapted vs community-validated lessons, same AI service and CEAU elicitation. Numbers for everyone; observation and logs for a sample. Plan C, 3 weeks async.<p class="pwhy"><b>Why:</b> Collecting both strands at the same time means the observations describe the same episodes the scores measure. Three weeks gives room for the delayed retention and transfer test (P7), which the charter names as a priority.</p></div>
+    <div class="card"><b>Phase 3 · Explain</b><h3>Explanatory sequential (quant → qual)</h3>Pick learners from the results (e.g. polished product but weak transfer) for stimulated-recall interviews with their own traces; educator and community interviews.<p class="pwhy"><b>Why:</b> Interviewing learners chosen from their results targets the puzzles, such as inflated products, rather than a random sample. Replaying their own traces cuts recall bias. V7 warns this explains results but doesn’t prove causes.</p></div>
+  </div>
+  <h3 style="margin-top:1.2rem">How the two kinds of evidence answer each question</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Paper 2 question</th><th>Numbers</th><th>Interviews, observation, artifacts</th><th>Why both</th></tr>
+    <tr><td><b>RQ1</b> Does adaptation improve comprehension, performance, retention, transfer?</td><td>Contrasts B–A and C–B on secure, retention and transfer scores</td><td>Fidelity checks; learners’ sense of relevance</td><td>A score gain could come from familiar examples or from distorted meaning; only the fidelity check can tell them apart (P4).</td></tr>
+    <tr><td><b>RQ2</b> How do agency, relevance, reliance, guidance and access explain results?</td><td>Appropriate reliance on planted errors; calibration; help-seeking; mental effort</td><td>Episode patterns; stimulated recall (explains, doesn’t prove causes)</td><td>Counts show <i>that</i> learners caught or missed the planted errors; recall shows <i>why</i>, the judgment Jim wants explained (P3).</td></tr>
+    <tr><td><b>RQ3</b> For whom and under what conditions does it work less well?</td><td>Moderators: prior knowledge, language, channel; burden by subgroup</td><td>Deviant cases; educator and community interviews</td><td>Moderators find who did worse; interviews find what about their situation (channel, language, support) made it worse (P8).</td></tr>
+    <tr><td><b>Resource demands</b></td><td>Learner time, retries, data/airtime, failures, staff and rater minutes; cost per attempted and completed episode</td><td>Who carried the cost, and is it sustainable?</td><td>Logs miss unpaid help and data bought by learners; V7 requires complete burden by language and channel (P5).</td></tr>
+  </table></div>
+  <h3>Open questions</h3>
+  <div id="mmList"></div>
+</section>
+
+<section class="pane" id="p-export" data-label="Notes for Jim" hidden>
+  <h2>Notes for Jim</h2>
+  <p class="lede">Built from your choices and notes. Only items marked <b>Discuss</b>, edits you’ll reject, and anything with a note are included. Copy it into an email or a Word comment.</p>
+  <div class="filters"><button class="btn primary" type="button" id="copyBtn">Copy</button><button class="btn" type="button" id="dlBtn">Download .md</button></div>
+  <pre class="out" id="out" tabindex="0" aria-label="Notes for Jim"></pre>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+var KEY = 'ceau-v7-workpage-v1';
+var S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} progress(); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function $(s) { return document.querySelector(s); }
+function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 1600); }
+
+/* ---------------- data ---------------- */
+var TODO = [
+  ['t1', 'Open V7 in Word, turn Track Changes on, and switch to Review → All Markup', 'Same for the Change Summary and Research Companion before editing them'],
+  ['t2', 'Go through Jim’s 14 tracked edits', 'Jim’s edits tab: accept or reject each in Word'],
+  ['t3', 'Add Word comments for the decisions you want to raise', 'Decisions tab: each item shows where it goes in V7'],
+  ['t4', 'Open the Microsoft Research Phi blog and the FNIGC OCAP page in a browser', 'They block automated checks; confirm both load'],
+  ['t5', 'Gather the case-pack artifacts', 'My homework tab'],
+  ['t6', 'Decide whether to send the mixed-methods sketch before Monday', 'Mixed methods tab'],
+  ['t7', 'Log V7, the review prep and the sketch in the Project Changelog', 'OneDrive › Project Changelog.docx (and Manuscript Changelog)'],
+  ['t9', 'Check the exact AI Fluency Framework citation (authors, year, URL)', 'Only if you keep Decision 10'],
+  ['t8', 'Send Jim your notes (or bring them Monday)', 'Notes for Jim tab']
+];
+var DEC = [
+  {id:'d1', c:["V7", "African Community Housing Development (ACHD)", "Has ACHD agreed to be named? The next sentence says any site or community name needs partner agreement, and ACHD is an organization while the others are communities or regions. If not yet, how about “immigrant and refugee communities in the Pacific Northwest”, with ACHD in the companion as a prospective partner?"], f:["V7", ["Potential contexts include East Africa", "Start of the sentence listing example communities; read it whole"], ["in the Pacific Northwest, First Nations", "Jim’s ACHD insertion sits just before this phrase"]], t:'Naming a real organization (ACHD)', w:'§1 para 3', imp:'High',
+   p:'Jim replaced “tribal communities” with “African Community Housing Development (ACHD) in the Pacific Northwest”. The next sentence says any site or community name needs partner agreement, and ACHD is an organization while the others are communities or regions.',
+   r:'Ask whether ACHD has agreed to be named. If not, write “immigrant and refugee communities in the Pacific Northwest” and keep ACHD in the companion as a prospective partner.'},
+  {id:'d2', c:["", "", "No comment needed: reject both edits in Word (“assessment of” in §1’s last paragraph, and the comma in “choices, visible”)."], f:["V7", ["Paper 2 is proposed to test", "The “assessment of quality” edit is in this sentence"], ["visible helps explain which change", "The stray comma (“choices, visible”) is just before this"]], t:'A small edit that changes the meaning', w:'§1 last para; §1 para 4', imp:'High',
+   p:'“Paper 2 is proposed to test assessment quality and instructional outcomes” became “test assessment of quality…”. Also a stray comma: “Keeping those choices, visible”.',
+   r:'Reject both edits; the original wording was right.'},
+  {id:'d3', c:["V7", "Literature review approach and evidentiary boundaries", "We’re at about 7,850 words including references against TJB’s 7,000 cap. Proposed cuts: this section to one paragraph (the detail is in the companion), the Hermes and GitHub sentences, the Phi detail, merge Tables 4 and 5, and about 10 single-use references. Who condenses, and by when?"], f:["V7", ["Literature review approach and evidentiary boundaries", "§2 heading: shrink this section to one paragraph; the detail is already in the companion"], ["Hermes Agent documentation", "Vendor-docs sentence to cut"], ["workflow notes offer a business analogy", "GitHub release-notes analogy to cut"], ["Phi-4-reasoning-vision illustrate", "Model detail to trim in §3.2"], ["Phi model card", "Trim §3.6 to the one multilingual boundary point"], ["Predeclared Poor-Fit Criteria", "Table 5: merge with Table 4 or move to a supplement"]], t:'Length: about 850–1,000 words over TJB’s limit', w:'Whole paper', imp:'High',
+   p:'About 7,850 words including references against a 7,000 inclusive cap.',
+   r:'Cut §2 to one paragraph; drop the Hermes and GitHub sentences (§3.4, §3.7); trim Phi detail (§3.2, §3.6); merge Tables 4 and 5 or move the poor-fit table to a supplement; trim about 10 single-use background references. Aim for about 6,800. Agree who condenses, and when (companion plan: Jan 5–8).'},
+  {id:'d4', c:["V7", "Hermes Agent documentation", "Business reviewers may question vendor docs and release notes in a peer-reviewed paper. Move Hermes and GitHub to the companion, and acknowledge Taylor in a note?"], f:["V7", ["Hermes Agent documentation", "Product documentation: move to the companion"], ["workflow notes offer a business analogy", "Release notes with a “Copilot” byline: move to the companion"], ["Farmer AI brief", "Implementer brief: keep for access, but it isn’t independent evidence"], ["Phi model card", "Model card: keep only for the multilingual limit"]], t:'Weight of grey literature in a peer-reviewed business journal', w:'§3.2, §3.4, §3.6, §3.7, §6', imp:'Medium',
+   p:'Four of Taylor’s six groups are product docs, release notes (with a “Copilot” byline), a company blog and an implementer brief.',
+   r:'Keep Ding et al. (ICLR) and Switchcraft (preprint) for routing and cost, Farmer AI for access, and the Phi model card for the multilingual boundary. Move Hermes and GitHub to the companion. Acknowledge Taylor in a note.'},
+  {id:'d5', c:["V7", "In this paper, AI effectiveness means", "This is our definition; Agarwal and Ding don’t define it. Suggest “We define…” and cite them only as examples of quality–cost trade-offs."], f:["V7", ["We define AI effectiveness as", "Abstract: already says “we define”, so it’s consistent"], ["In this paper, AI effectiveness means", "§1: here it’s cited to Agarwal and Ding; reword as our own definition"]], t:'Whose definition of “AI effectiveness”', w:'Abstract; §1 para 4', imp:'Medium',
+   p:'The definition is cited to Agarwal et al. and Ding et al., two engineering papers that don’t define it.',
+   r:'State it as our own definition (“we define…”) and cite those papers only as examples of quality–resource trade-offs.'},
+  {id:'d6', c:["V7", "For management education, start with", "This is our only business-program paragraph, for an ACBSP journal. Could we add two or three sentences on a business-program setting?"], f:["V7", ["For management education, start with", "The only business-program paragraph: expand it"], ["Global Excellence Initiative offers a potential setting", "The CityU setting; a business-program example could go next to it"]], t:'Business-school fit for ACBSP / TJB', w:'§1, §6', imp:'Medium',
+   p:'Most concrete settings are community and agricultural; management education gets one paragraph.',
+   r:'Keep the mango pricing task (it is a business task) and add two or three sentences on a business-program setting, for example from the 05 EMBA Transfer folder, plus what a program lead should do differently.'},
+  {id:'d7', c:["V7", "Novices may need a worked example", "One sentence here on expertise reversal and fading scaffolds? It covers the novice concern without a new proposition."], f:["V7", ["Novices may need a worked example", "Add one sentence here on expertise reversal and fading scaffolds"], ["Learners need enough knowledge, guidance", "Table 2, P3 boundary: already covers novices, so no new proposition is needed"]], t:'Novices and the judgment gap', w:'§5; Table 2', imp:'Low',
+   p:'V7 notes novices may need worked examples first (§5) and that agency needs enough knowledge (P3). The proposed novice track and Fink mapping are not in.',
+   r:'No ninth proposition. Add one sentence to §5 on the expertise-reversal risk and fading scaffolds; leave the full novice track for Paper 2.'},
+  {id:'d8', c:["Change Summary", "Contribution to V5", "Version labels mix V4, V5 and V7 here and in the companion, and there are missing spaces (“V7manuscript”). Treat V7 as the master and fix them?"], f:["Change Summary", ["Contribution to V5", "Table header should say V7"], ["removed from V5", "Wrong version label"], ["V7manuscript", "Missing space; also check “V7connects”, “V7defines” and “V7therefore”"], "|Research Companion", ["V5 worked task", "Should say V7"], ["V5 working master", "Should say V7"]], t:'Version labels and file names', w:'Change Summary; Companion', imp:'Low',
+   p:'The documents mix V4, V5 and V7 (“Contribution to V5”, “Comments are removed from V5”), have run-together text (“V7manuscript”), and don’t follow the folder naming pattern.',
+   r:'Agree V7 is the master, fix labels by find-and-replace, rename to the folder pattern, and log V7 in the changelogs.'},
+  {id:'d9', c:["Research Companion", "Proposed Friday review", "These Dec 17–18 dates have passed; let’s reset the schedule at today’s meeting."], f:["Research Companion", ["Proposed Friday review", "Dec 17–18 dates are past; move the plan"], ["Publication route and author workflow", "Heading of the schedule table to update"]], t:'Schedule', w:'Companion §6', imp:'Low',
+   p:'The companion planned a 17 Dec post and 18 Dec review; the meeting is now 21 Dec. It also treats Jan 19 as unverified.',
+   r:'Shift the plan a few days and confirm availability 24 Dec–1 Jan. Jan 19 was confirmed on 13 Nov as the ACBSP Conference ’27 (Baltimore) abstract deadline via Cvent; recheck in January.'},
+  {id:'d10', c:["V7", "CEAU Compared With Two Assessment Approaches", "Add a row for the AI Fluency Framework (the 4Ds)? It overlaps with CEAU, so reviewers will ask how we differ: the 4Ds name competencies, and CEAU supplies the evidence that a learner has them."], f:["V7", ["CEAU Compared With Two Assessment Approaches", "Table 4: add the 4Ds row here"], ["Learner agency means having", "§3.3: one possible spot for the sentence (Discernment ≈ checking)"], ["Writing instructions for AI directs the tool", "§5: V7 already separates Description from scaffolding; cite the 4Ds here"]], t:'AI Fluency Framework (the 4Ds): add as a comparison lens?', w:'§5 Table 4; §3.3 or §5 text', imp:'Medium',
+   p:'Delegation, Description, Discernment and Diligence overlap heavily with CEAU: Delegation ≈ §3.2 redistribution and Create/Scaffold; Description ≈ Create/Scaffold (V7 already separates writing AI instructions from scaffolding); Discernment ≈ Evaluate/Analyze and appropriate reliance (P3); Diligence ≈ ethical legitimacy and governance. Reviewers who know the 4Ds will ask how CEAU differs. The 4Ds name competencies to develop; CEAU specifies the evidence that justifies claiming a learner has them (secure task, delayed transfer, blind scoring, P6). Note: it is an Anthropic-published framework document, not peer-reviewed research. Since 18 Dec the AI 410 AI Use Guide already names the 4Ds, so the case course uses this vocabulary.',
+   r:'Add one Table 4 row plus one sentence (about 60–80 words), paid for by cutting the Hermes or GitHub sentence. Cite it as a framework (Dakan & Feller, with Anthropic, 2025) after checking the exact citation. Don’t adopt the 4D labels as the paper’s structure. For Paper 2, Discernment and Delegation can map to measures (planted-error reliance already covers Discernment).'}
+];
+var EDITS = [
+  {id:'e1', f:["V7", "retained, and can apply in a new situation"], w:'Abstract', del:'understood', ins:'understands', ctx:'what the learner ___, retained, and can apply', sug:'accept', why:'Fine, though it mixes tenses with “retained”; consider “understands, has retained, and can apply”.'},
+  {id:'e2', c:["V7", "African Community Housing Development (ACHD)", "Same comment as Decision 1 (ACHD): add it once, here."], f:["V7", "in the Pacific Northwest, First Nations"], w:'§1 para 3', del:'tribal communities', ins:'African Community Housing Development (ACHD)', ctx:'East Africa, ___ in the Pacific Northwest, First Nations…', sug:'discuss', why:'Names a real organization; needs its agreement (Decision 1).'},
+  {id:'e3', f:["V7", "visible helps explain which change"], w:'§1 para 4', del:'Keeping those choices', ins:'Keeping those choices,', ctx:'___ visible helps explain which change…', sug:'reject', why:'The comma splits subject from verb.'},
+  {id:'e4', f:["V7", "quality and instructional outcomes"], w:'§1 last para', del:'assessment', ins:'assessment of', ctx:'Paper 2 is proposed to test ___ quality and instructional outcomes', sug:'reject', why:'Changes “assessment quality” into “assessment of quality”.'},
+  {id:'e5', f:["V7", "and who can authorize, access, or correct"], w:'§3.6', del:'used', ins:'used,', ctx:'how shared knowledge can be ___ and who can authorize…', sug:'accept', why:'Fine.'},
+  {id:'e6', f:["V7", "a local seller or another knowledgeable person"], w:'§3.9', del:'Consulting', ins:'Consulting with', ctx:'___ a local seller…', sug:'accept', why:'Fine.'},
+  {id:'e7', f:["V7", "where the claim applies"], w:'§4', del:'limits on', ins:'limits', ctx:'evidence that could challenge the claim, and ___ where the claim applies', sug:'accept', why:'Fine.'},
+  {id:'e8', f:["V7", "an unsupported assertion, identification"], w:'§5', del:'distinguish', ins:'distinguish between', ctx:'A proposed rubric would ___ an unsupported assertion…', sug:'accept', why:'Fine.'},
+  {id:'e9', f:["V7", "what tutoring learners"], w:'§7 Stage 2', del:'actually received', ins:'received', ctx:'what tutoring learners ___', sug:'accept', why:'Fine; “actually” added emphasis but isn’t needed.'},
+  {id:'e10', c:["V7", "Learners who require language support", "Did you mean these learners must enter the B–C comparison, or that they can? “could” kept it optional."], f:["V7", "Learners who require language support"], w:'§7', del:'and could', ins:'and', ctx:'should receive it ___ enter the B–C comparison', sug:'discuss', why:'Small meaning change: “could enter” (eligible) becomes “enter” (required). Check which Jim meant.'},
+  {id:'e11', f:["V7", "the comparison would reflect localization"], w:'§7', del:'case', ins:'case,', ctx:'In that ___ the comparison would reflect…', sug:'accept', why:'Fine.'},
+  {id:'e12', f:["V7", "assignment is impractical"], w:'§7', del:'random', ins:'a random', ctx:'If ___ assignment is impractical…', sug:'reject', why:'“Random assignment” reads better without the article.'},
+  {id:'e13', f:["V7", "the improvement, uncertainty, and effort"], w:'§7', del:'Report', ins:'Report on', ctx:'___ the improvement, uncertainty, and effort…', sug:'accept', why:'Fine.'},
+  {id:'e14', f:["V7", "the primary outcomes, minimum worthwhile effects"], w:'§7', del:'Set', ins:'Set out', ctx:'___ the primary outcomes, minimum worthwhile effects…', sug:'accept', why:'Fine.'}
+];
+var HW = [
+ {
+  "id": "h1",
+  "t": "Learning objectives",
+  "d": "The five fixed course outcomes from the v3 syllabus, and how the CEAU stages map to them.",
+  "sec": "§2",
+  "found": [
+   "CO1 Explain (300 of 1,000 points) · CO2 Implement RAG (130) · CO3 Analyze (360) · CO4 Evaluate (100) · CO5 Develop (110).",
+   "Create/Scaffold → the system each AIC builds (CO2–CO5). Evaluate → CO4, CO3. Analyze → CO3, CO1. Understand & Refine → CO5, CO1.",
+   "Each AIC maps to one outcome: AIC 1 CO3, AIC 2 CO2, AIC 3 CO3, AIC 4 CO4 + CO5."
+  ],
+  "tell": "The outcomes are fixed by the Curriculum Committee, so the paper should present CEAU as serving them, not the other way round.",
+  "s": "v3 syllabus (ai410-instructor, 25 Nov)"
+ },
+ {
+  "id": "h2",
+  "t": "Four assignments",
+  "d": "AIC 1–4: what each build asks, and the Part B scenario with its open decision.",
+  "sec": "§3",
+  "found": [
+   "AIC 1 Agentic loop → Part B: Cascade Family Clinic late-cancellation rule.",
+   "AIC 2 RAG → Part B: Riverbend College help-desk relevance threshold.",
+   "AIC 3 Guardrails & async → Part B: Pacific Bean Coffee refund routing rules.",
+   "AIC 4 Mobile, push & observability → Part B: Puget Pantry paging rule.",
+   "Versions: build guides 25 Nov (5a9344c), Part B pages 24 Nov (a57d06e)."
+  ],
+  "tell": "Part B is a changed scenario inside every AIC (AI allowed, decision defended in DECISIONS.md). It illustrates V7’s “changed situation”, but it isn’t the delayed, no-AI test P7 needs.",
+  "s": "cityuseattle.github.io/ai410 (CC BY 4.0)",
+  "href": "https://cityuseattle.github.io/ai410/"
+ },
+ {
+  "id": "h3",
+  "t": "Rubric",
+  "d": "The v3 AIC rubric and how it differs from V7’s candidate rubric.",
+  "sec": "§4",
+  "found": [
+   "One rubric, 9 criteria: Build Creation, Evaluation, Analysis, Apply, Understand at 12% each; Challenge Application 4%, Analysis 8%, Evaluation 12%, Design 16%.",
+   "The AI-assisted scaffold now earns 12 of 100, not 20 (v1 of the case pack and older drafts say 20/80).",
+   "Syllabus uses four levels (Exceeds / At / Approaching / Below); the site shows Full / Partial / Missing.",
+   "V7 proposes a SOLO-like scale (assertion → fact → linked evidence → justified application), a “no fair opportunity” code, and oral checks. AI 410 has none per AIC; oral verification is the Term Project interview."
+  ],
+  "tell": "Suggest V7’s scale becomes the descriptor inside Analysis and Evaluation, with AI 410’s rubric as the worked instance. Ask whether to add the “no fair opportunity” code.",
+  "s": "v3 syllabus; module pages"
+ },
+ {
+  "id": "h4",
+  "t": "Figure 1 history",
+  "d": "How the figure developed, and how it maps to V7’s four layers.",
+  "sec": "§5",
+  "found": [
+   "13 Nov: CEAU stage figure (stages × activity, who leads, evidence, judgment, weight). Weights now out of date.",
+   "2 Dec: first four-layer model (Charter V5 / Master Draft V2), CEAU stages inside layer 2.",
+   "17 Dec: V7 Figure 1 adds routing, a separate secure task and later criterion, an RQ2 band and human recourse."
+  ],
+  "tell": "The 13 Nov figure now lives inside layers 2 and 3. If §5 needs a CEAU-specific figure, redraw it with 12% weights and no “HOS”. Record who did what (Clark: CEAU and stage figure; Jim: four-layer model) for the CRediT statement.",
+  "s": "jim-paper-assets/ceau-framework-figure.svg; review pages; V7"
+ },
+ {
+  "id": "h5",
+  "t": "Novice-track preview (optional)",
+  "d": "The ungraded AIC 1 preview, as a design example, not evidence.",
+  "sec": "§6",
+  "found": [
+   "Draft PR, AIC 1 only, not merged: Prediction before prompting (no AI), a 3-question readiness check, a confidence line, a “see it fail” simulator step.",
+   "Answers V7 §5’s caveat that novices may need worked examples before they can spot AI errors."
+  ],
+  "tell": "Offer it as a one-sentence example for Decision 7 (novices), or hold it for Paper 2.",
+  "s": "Draft PR cityuseattle/ai410#23",
+  "href": "https://github.com/cityuseattle/ai410/pull/23"
+ }
+];
+var MM = [
+  {id:'m1', t:'Primary outcome', r:'Proposed: delayed changed-conditions transfer (tomatoes plus shared transport, about 2 weeks later).', y:'It is the strongest test of the paper’s core claim: a polished AI-assisted product isn’t proof the learner can do it later, alone, on something new. Immediate scores would let the AI’s help leak into the outcome.'},
+  {id:'m2', t:'First learner group and site', r:'Still open in the charter. Plan B pilot (2–3 cohorts) needs a partner first.', y:'Every protocol choice (language, channel, consent, community authority) depends on who the learners are, and V7 says no site goes ahead without partner agreement.'},
+  {id:'m3', t:'One paper or two?', r:'Option: Paper 2a (phase 1 + P6 validity test) and Paper 2b (the A/B/C comparison).', y:'Three phases may be too much for one journal paper. Phase 1 plus the P6 test can be published on its own, and it must be finished before the comparison anyway.'},
+  {id:'m4', t:'Optional standardized judgment scenario', r:'A logged scenario like the judgment-sim prototype as an extra, comparable observation. Untested: at most a pilot measure.', y:'Observation varies between sites; a scripted scenario gives every learner the same judgment moments and logs choices automatically, which helps comparisons across sites.'},
+  {id:'m5', t:'Share the sketch at today’s meeting?', r:'It’s a first draft (08 Paper 2 Design, 17 Dec); walk Jim through the three phases and the table above.', y:'Jim asked to begin sketching the design; agreeing the overall shape now saves rework when the protocol is written after the January submissions.'}
+];
+
+/* ---------------- render ---------------- */
+var PANES = [].slice.call(document.querySelectorAll('section.pane'));
+function counts() {
+  return {
+    'p-todo': TODO.filter(function (x) { return !S[x[0]]; }).length,
+    'p-decisions': DEC.filter(function (x) { return !S[x.id]; }).length,
+    'p-edits': EDITS.filter(function (x) { return !S[x.id]; }).length,
+    'p-homework': HW.filter(function (x) { return S[x.id] !== 'done'; }).length,
+    'p-methods': MM.filter(function (x) { return !S[x.id]; }).length
+  };
+}
+function tabs() {
+  var c = counts(), cur = S._tab || 'p-overview';
+  $('#tabs').innerHTML = PANES.map(function (p) {
+    var n = c[p.id]; return '<button type="button" data-p="' + p.id + '" aria-pressed="' + (p.id === cur) + '">' + p.dataset.label + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+  }).join('');
+  PANES.forEach(function (p) { p.hidden = p.id !== cur; });
+  if (cur === 'p-export') buildExport();
+}
+$('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S._tab = b.dataset.p; save(); tabs(); window.scrollTo(0, 0); });
+
+function seg(id, opts, sel) {
+  return '<div class="seg" role="group" aria-label="Status">' + opts.map(function (o) {
+    return '<button type="button" data-id="' + id + '" data-v="' + o[0] + '" aria-pressed="' + (sel === o[0]) + '">' + o[1] + '</button>';
+  }).join('') + '</div>';
+}
+function finds(x) {
+  if (!x.f) return '';
+  var html = '<div class="find"><span class="fh">Find in Word (⌘F)</span>';
+  x.f.forEach(function (ph, i) {
+    if (i === 0 || (typeof ph === 'string' && ph.charAt(0) === '|')) { html += '<span class="doc">' + esc(ph.replace('|', '')) + '</span>'; return; }
+    var phrase = typeof ph === 'string' ? ph : ph[0];
+    var why = typeof ph === 'string' ? (x.del ? 'Jim’s edit (“' + x.del + '” → “' + x.ins + '”) is in this sentence' : '') : ph[1];
+    html += '<span class="frow"><button type="button" class="chip" data-copy="' + esc(phrase) + '" title="Copy to search">“' + esc(phrase) + '”</button>' + (why ? '<span class="why">' + esc(why) + '</span>' : '') + '</span>';
+  });
+  return html + '</div>';
+}
+function cmt(x) {
+  if (!x.c) return '';
+  var c = x.c;
+  if (!c[1]) return '<div class="cmt"><span class="fh">Word comment</span><p>' + esc(c[2]) + '</p></div>';
+  return '<div class="cmt"><span class="fh">Word comment · ' + esc(c[0]) + '</span>' +
+    '<div class="frow"><span>Select</span><button type="button" class="chip" data-copy="' + esc(c[1]) + '" title="Copy to search">“' + esc(c[1]) + '”</button><span>then Review → New Comment (⌘⌥A)</span></div>' +
+    '<blockquote>' + esc(c[2]) + '</blockquote><button type="button" class="btn" data-copy="' + esc(c[2]) + '">Copy comment</button></div>';
+}
+function noteBox(id, label) { return '<textarea class="note" data-note="' + id + '" aria-label="' + esc(label) + '" placeholder="Your note (optional)">' + esc(S['n_' + id] || '') + '</textarea>'; }
+
+function renderTodo() {
+  $('#todoList').innerHTML = TODO.map(function (x) {
+    return '<label class="check' + (S[x[0]] ? ' on' : '') + '"><input type="checkbox" data-chk="' + x[0] + '"' + (S[x[0]] ? ' checked' : '') + '><span class="t">' + esc(x[1]) + '<span class="sub">' + esc(x[2]) + '</span></span></label>';
+  }).join('');
+}
+var decFilter = 'all';
+function renderDec() {
+  $('#decFilter').innerHTML = 'Show: ' + [['all','All'],['open','Not marked'],['discuss','Discuss']].map(function (f) {
+    return '<button class="btn" type="button" data-df="' + f[0] + '" aria-pressed="' + (decFilter === f[0]) + '">' + f[1] + '</button>';
+  }).join(' ');
+  $('#decList').innerHTML = DEC.filter(function (x) { return decFilter === 'all' || (decFilter === 'open' ? !S[x.id] : S[x.id] === decFilter); }).map(function (x, i) {
+    var st = S[x.id] || '';
+    return '<article class="item s-' + st + '"><div class="head"><h3><span class="num">' + (DEC.indexOf(x) + 1) + '.</span>' + esc(x.t) + '</h3>' + seg(x.id, [['agreed','Agreed'],['discuss','Discuss'],['drop','Drop']], st) + '</div>' +
+      '<div class="where">' + esc(x.w) + ' · impact: ' + x.imp + '</div>' + finds(x) + '<p>' + esc(x.p) + '</p><div class="rec"><b>Recommendation.</b> ' + esc(x.r) + '</div>' + cmt(x) + noteBox(x.id, 'Note on ' + x.t) + '</article>';
+  }).join('') || '<p class="lede">Nothing here.</p>';
+}
+function renderEdits() {
+  $('#editList').innerHTML = EDITS.map(function (x, i) {
+    var st = S[x.id] || '';
+    var parts = x.ctx.split('___');
+    return '<article class="item s-' + st + '"><div class="head"><h3><span class="num">' + (i + 1) + '.</span><span class="where">' + esc(x.w) + '</span></h3>' + seg(x.id, [['accept','Accept'],['discuss','Ask Jim'],['reject','Reject']], st) + '</div>' +
+      '<p class="diff">…' + esc(parts[0]) + '<del>' + esc(x.del) + '</del> <ins>' + esc(x.ins) + '</ins>' + esc(parts[1] || '') + '…</p>' + finds(x) + cmt(x) +
+      '<p style="font-size:.9rem;color:var(--muted)">Suggested: <b>' + ({accept:'Accept',reject:'Reject',discuss:'Ask Jim'})[x.sug] + '</b>. ' + esc(x.why) + '</p>' + noteBox(x.id, 'Note on edit ' + (i + 1)) + '</article>';
+  }).join('');
+}
+function renderHw() {
+  $('#hwList').innerHTML = HW.map(function (x) {
+    var st = S[x.id] || '';
+    return '<article class="item s-' + st + '"><div class="head"><h3>' + esc(x.t) + ' <span class="tag ok">Prepared · case pack ' + esc(x.sec) + '</span></h3>' + seg(x.id, [['done','Ready'],['later','In progress'],['drop','Skip']], st) + '</div><p>' + esc(x.d) + '</p>' +
+      '<div class="where">What I found</div><ul class="found">' + x.found.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<div class="rec"><b>Tell Jim.</b> ' + esc(x.tell) + '</div>' +
+      '<div class="where">Source: ' + (x.href ? '<a href="' + x.href + '" target="_blank" rel="noopener">' + esc(x.s) + ' ↗</a>' : esc(x.s)) + '</div>' + noteBox(x.id, 'Note on ' + x.t) + '</article>';
+  }).join('');
+}
+function renderMm() {
+  $('#mmList').innerHTML = MM.map(function (x) {
+    var st = S[x.id] || '';
+    return '<article class="item s-' + st + '"><div class="head"><h3>' + esc(x.t) + '</h3>' + seg(x.id, [['agreed','Agreed'],['discuss','Discuss'],['later','Later']], st) + '</div><div class="rec">' + esc(x.r) + '</div>' + (x.y ? '<p class="pwhy"><b>Why:</b> ' + esc(x.y) + '</p>' : '') + noteBox(x.id, 'Note on ' + x.t) + '</article>';
+  }).join('');
+}
+function stats() {
+  var dDone = DEC.filter(function (x) { return S[x.id]; }).length, eDone = EDITS.filter(function (x) { return S[x.id]; }).length,
+      tDone = TODO.filter(function (x) { return S[x[0]]; }).length, hDone = HW.filter(function (x) { return S[x.id] === 'done'; }).length;
+  $('#stats').innerHTML = [
+    ['To-dos done', tDone, TODO.length, 'p-todo'], ['Decisions marked', dDone, DEC.length, 'p-decisions'],
+    ['Edits reviewed', eDone, EDITS.length, 'p-edits'], ['Case-pack items ready', hDone, HW.length, 'p-homework']
+  ].map(function (s) { return '<div class="card"><h3>' + s[0] + '</h3><div class="stat">' + s[1] + ' <small>of ' + s[2] + '</small></div><button class="btn" type="button" data-go="' + s[3] + '">Open</button></div>'; }).join('');
+}
+function progress() {
+  var total = TODO.length + DEC.length + EDITS.length + HW.length + MM.length;
+  var done = TODO.filter(function (x) { return S[x[0]]; }).length + DEC.concat(EDITS, MM).filter(function (x) { return S[x.id]; }).length + HW.filter(function (x) { return S[x.id] && S[x.id] !== 'later'; }).length;
+  $('#progTxt').textContent = done + ' / ' + total; $('#progBar').style.width = (100 * done / total) + '%';
+}
+function all() { renderTodo(); renderDec(); renderEdits(); renderHw(); renderMm(); stats(); tabs(); progress(); }
+
+document.addEventListener('click', function (e) {
+  var cp = e.target.closest('[data-copy]');
+  if (cp) { navigator.clipboard.writeText(cp.dataset.copy).then(function () { toast(cp.classList.contains('chip') ? 'Copied: paste into Word’s search (⌘F)' : 'Comment copied: paste into the Word comment'); }, function () { toast('Select the phrase and copy it'); }); return; }
+  var b = e.target.closest('.seg button');
+  if (b) { var id = b.dataset.id; S[id] = S[id] === b.dataset.v ? '' : b.dataset.v; save(); var y = window.scrollY; all(); window.scrollTo(0, y); return; }
+  var g = e.target.closest('[data-go]'); if (g) { S._tab = g.dataset.go; save(); tabs(); window.scrollTo(0, 0); return; }
+  var f = e.target.closest('[data-df]'); if (f) { decFilter = f.dataset.df; renderDec(); }
+});
+document.addEventListener('change', function (e) {
+  var c = e.target.closest('[data-chk]'); if (c) { S[c.dataset.chk] = c.checked; save(); renderTodo(); stats(); tabs(); }
+});
+document.addEventListener('input', function (e) {
+  var n = e.target.closest('[data-note]'); if (n) { S['n_' + n.dataset.note] = n.value; save(); }
+});
+$('#acceptSuggested').onclick = function () { EDITS.forEach(function (x) { S[x.id] = x.sug; }); save(); all(); toast('Applied my suggestions to all 14 edits'); };
+$('#resetBtn').onclick = function () { if (confirm('Clear all choices and notes on this page?')) { S = {}; save(); all(); toast('Cleared'); } };
+$('#exportBtn').onclick = function () { S._tab = 'p-export'; save(); tabs(); };
+
+/* ---------------- export ---------------- */
+function buildExport() {
+  var L = ['Hi Jim,', '', 'Thanks for V7, the change summary and the companion. My notes ahead of Monday:', ''];
+  var dec = DEC.filter(function (x) { return S[x.id] === 'discuss' || (S[x.id] !== 'drop' && S['n_' + x.id]); });
+  if (dec.length) { L.push('TO DISCUSS'); dec.forEach(function (x, i) { L.push((i + 1) + '. ' + x.t + ' (' + x.w + ')'); L.push('   ' + (S['n_' + x.id] || x.r)); }); L.push(''); }
+  var agreed = DEC.filter(function (x) { return S[x.id] === 'agreed' && !S['n_' + x.id]; });
+  if (agreed.length) { L.push('SUGGESTED CHANGES (happy to make these unless you object)'); agreed.forEach(function (x) { L.push('- ' + x.t + ': ' + x.r); }); L.push(''); }
+  var ed = EDITS.filter(function (x) { return S[x.id] === 'reject' || S[x.id] === 'discuss' || S['n_' + x.id]; });
+  if (ed.length) { L.push('YOUR TRACKED EDITS'); ed.forEach(function (x) { L.push('- ' + x.w + ': “' + x.del + '” → “' + x.ins + '”: ' + ({reject:'I’d keep the original. ',discuss:'Question: ',accept:''})[S[x.id] || 'accept'] + (S['n_' + x.id] || x.why)); }); L.push('- All other edits accepted.'); L.push(''); }
+  var hw = HW.filter(function (x) { return S[x.id]; });
+  if (hw.length) { L.push('CASE PACK'); hw.forEach(function (x) { L.push('- ' + x.t + ': ' + ({done:'ready',later:'in progress',drop:'skipping'})[S[x.id]] + (S['n_' + x.id] ? ' (' + S['n_' + x.id] + ')' : '')); }); L.push(''); }
+  var mm = MM.filter(function (x) { return S[x.id] === 'discuss' || S['n_' + x.id]; });
+  L.push('MIXED-METHODS SKETCH'); L.push('First draft is in 08 Paper 2 Design (17 Dec): exploratory pilot, convergent A/B/C comparison, explanatory follow-up interviews chosen from the results.');
+  mm.forEach(function (x) { L.push('- ' + x.t + ': ' + (S['n_' + x.id] || x.r)); });
+  L.push('', 'See you Monday,', 'Clark');
+  $('#out').textContent = L.join('\n');
+}
+$('#copyBtn').onclick = function () { navigator.clipboard.writeText($('#out').textContent).then(function () { toast('Copied'); }, function () { toast('Copy failed: select the text instead'); }); };
+$('#dlBtn').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('#out').textContent], {type:'text/markdown'})); a.download = 'v7-notes-for-jim.md'; a.click(); };
+
+all();
+})();
+</script>
+</body>
+</html>
